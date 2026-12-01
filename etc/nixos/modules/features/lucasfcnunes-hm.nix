@@ -36,6 +36,14 @@
         go-task
         sops
         vals
+        (python3.withPackages (
+          python-pkgs: with python-pkgs; [
+            pyyaml
+            # numpy
+            # pandas
+          ]
+        ))
+        gemini-cli
       ];
       programs = {
         # starship = {
