@@ -52,6 +52,9 @@
       services.thermald.enable = true;
       services.power-profiles-daemon.enable = true;
 
+      # Fallback for non-Plasma sessions: keep touchpad natural scrolling enabled.
+      services.libinput.touchpad.naturalScrolling = true;
+
       # 4. Bluetooth 5.4 hardware + GUI/CLI management (Blueman / bluetoothctl)
       hardware.bluetooth = {
         enable = true;
@@ -149,6 +152,12 @@
         aw16lucasfcnunes-hmod-specifics.enable = lib.mkEnableOption "Enable AW16-specific home module settings";
       };
       config = lib.mkIf config.aw16lucasfcnunes-hmod-specifics.enable {
+        # Match Plasma's effective settings for this device and keep natural scroll enabled.
+        programs.plasma.configFile.kcminputrc.Libinput.NaturalScroll = true;
+        programs.plasma.configFile.kcminputrc."Libinput][1739][52774][VEN_06CB:00 06CB:CE26 Mouse".NaturalScroll =
+          false;
+        programs.plasma.configFile.kcminputrc."Libinput][1739][52774][VEN_06CB:00 06CB:CE26 Touchpad".NaturalScroll =
+          true;
         services.tailscale-systray.enable = true;
         services.gpg-agent = {
           enable = true;
