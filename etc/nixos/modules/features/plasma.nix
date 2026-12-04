@@ -264,7 +264,17 @@
               }
               "org.kde.plasma.marginsseparator"
               "org.kde.plasma.systemtray"
-              "org.kde.plasma.digitalclock"
+              {
+                name = "org.kde.plasma.digitalclock";
+                config = {
+                  General = {
+                    # Explicitly enforce ISO style in the panel clock widget.
+                    dateFormat = "isoDate";
+                    # 0 = 12-hour, 1 = region default, 2 = 24-hour
+                    use24hFormat = 2;
+                  };
+                };
+              }
             ];
             height = 52;
           }
