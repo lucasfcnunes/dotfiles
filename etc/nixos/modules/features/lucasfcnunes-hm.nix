@@ -185,6 +185,9 @@
                 POWERLEVEL9K_DISABLE_CONFIGURATION_WIZARD=true
                 ZSH_THEME="robbyrussell"
 
+                # NixOS: use setuid sudo wrapper instead of store binary.
+                export PATH="/run/wrappers/bin:$PATH"
+
                 # source $ZSH/oh-my-zsh.sh
 
                 # Preferred editor for local and remote sessions
