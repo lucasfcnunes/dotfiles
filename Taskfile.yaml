@@ -45,6 +45,15 @@ tasks:
     #   - flake:update
     cmds:
       - sudo nix-shell --extra-experimental-features 'nix-command flakes' --run 'nixos-rebuild switch --flake .#{{.HOST}}' --packages git vim go-task
+  home:switch:
+    desc: Switch Home Manager only
+    dir: ./etc/nixos/
+    vars:
+      HOME_PROFILE: '{{.HOME_PROFILE | default "lucasfcnunes"}}'
+    aliases:
+      - hm:switch
+    cmds:
+      - nix run home-manager/master -- switch --flake '.#{{.HOME_PROFILE}}'
   rollback:
     interactive: true
     cmds:
