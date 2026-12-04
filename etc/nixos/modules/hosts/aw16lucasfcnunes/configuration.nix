@@ -56,6 +56,9 @@
         github-copilot-cli
         freerdp
       ];
+      home-manager.users.lucasfcnunes.imports = [
+        self.homeModules.aw16lucasfcnunes-hmod-specifics
+      ];
       home-manager.users.lucasfcnunes.aw16lucasfcnunes-hmod-specifics.enable = true;
     };
 }
