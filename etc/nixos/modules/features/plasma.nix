@@ -247,7 +247,8 @@
                   General = {
                     launcherUrls = [
                       "file:///run/current-system/sw/share/applications/org.kde.dolphin.desktop"
-                      "file:///run/current-system/sw/share/applications/firefox.desktop"
+                      # "file:///run/current-system/sw/share/applications/firefox.desktop"
+                      "file:///run/current-system/sw/share/applications/microsoft-edge.desktop"
                     ];
                     maxSectionCount = 2;
                   };
