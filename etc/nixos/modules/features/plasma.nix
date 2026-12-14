@@ -13,6 +13,10 @@
     {
       services = {
         desktopManager.plasma6.enable = true;
+        xserver = {
+          xkb.layout = "us";
+          xkb.variant = "intl";
+        };
         displayManager = {
           # autoLogin = {
           #   enable = true;
@@ -109,6 +113,12 @@
         #
         # System Settings > Keyboard > Keyboard
         input.keyboard = {
+          layouts = [
+            {
+              layout = "us";
+              variant = "intl";
+            }
+          ];
           numlockOnStartup = "on";
           # options = ["ctrl:nocaps"];
         };
