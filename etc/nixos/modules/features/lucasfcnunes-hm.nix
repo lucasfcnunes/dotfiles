@@ -233,9 +233,9 @@
             url."git@gist.github.com:" = {
               insteadOf = "https://gist.github.com/";
             };
-            url."git@git.iplan.rio:" = {
-              insteadOf = "https://git.iplan.rio/";
-            };
+            # url."git@git.iplan.rio:" = {
+            #   insteadOf = "https://git.iplan.rio/";
+            # };
             github = {
               user = "lucasfcnunes";
             };
