@@ -17,6 +17,7 @@
         # (modulesPath + "/installer/scan/not-detected.nix")
         self.nixosModules.dell-oem-firmware
         self.nixosModules.wifi
+        self.nixosModules.steam
       ];
 
       boot.initrd.availableKernelModules = [
