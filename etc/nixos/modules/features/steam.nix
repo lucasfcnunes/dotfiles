@@ -58,4 +58,27 @@
         SDL2
       ];
     };
+  flake.nixosModules.steam-aw16lucasfcnunes =
+    {
+      config,
+      ...
+    }:
+    {
+      imports = [
+        self.nixosModules.steam
+      ];
+      disko.devices.disk.lun-0.content.partitions.gaming = {
+        label = "${config.networking.hostId}-gaming";
+        size = "200G";
+        priority = 1001;
+        content = {
+          type = "filesystem";
+          format = "btrfs";
+          mountpoint = "/games";
+        };
+      };
+      systemd.tmpfiles.rules = [
+        "d /games/SteamLibrary 0755 lucasfcnunes users - -"
+      ];
+    };
 }

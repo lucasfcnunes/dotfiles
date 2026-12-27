@@ -37,7 +37,7 @@
                   label = "${partitionPrefix}-boot";
                   type = "EF00";
                   size = "1G";
-                  # priority = 1;
+                  priority = 1;
                   content = {
                     type = "filesystem";
                     format = "vfat";
@@ -52,8 +52,8 @@
                 };
                 root = {
                   label = "${partitionPrefix}-nixos";
-                  size = "200G";
-                  # priority = 2;
+                  size = "150G";
+                  priority = 2;
                   content = {
                     type = "filesystem";
                     format = "ext4";
@@ -65,8 +65,8 @@
                 };
                 home = {
                   label = "${partitionPrefix}-home";
-                  size = "100G";
-                  # priority = 3;
+                  size = "75G";
+                  priority = 3;
                   content = {
                     type = "filesystem";
                     format = "ext4";
