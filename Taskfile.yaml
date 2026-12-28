@@ -7,19 +7,21 @@ tasks:
   get:nixos-wsl:
     desc: Get NixOS for WSL
     dir: ./tmp/
+    vars:
+      NIXOS_WSL_VERSION: 2611.7.3
     cmds:
       - echo "Getting NixOS for WSL..."
-      - wget https://github.com/nix-community/NixOS-WSL/releases/download/2605.7.0/nixos.wsl
-      - wget https://github.com/nix-community/NixOS-WSL/releases/download/2605.7.0/nixos.wsl.sha256
+      - wget https://github.com/nix-community/NixOS-WSL/releases/download/{{.NIXOS_WSL_VERSION}}/nixos.wsl
+      - wget https://github.com/nix-community/NixOS-WSL/releases/download/{{.NIXOS_WSL_VERSION}}/nixos.wsl.sha256
   nix-channel:
     dir: ./etc/nixos/
     vars:
-      NIX_CHANNEL_VERSION: "26.05"
+      NIX_CHANNEL_VERSION: 26.11
     cmds:
       - sudo nix-channel --list
-      # github:NixOS/nixpkgs/nixos-25.11
+      # github:NixOS/nixpkgs/nixos-{{.NIX_CHANNEL_VERSION}}
       - sudo nix-channel --add 'https://nixos.org/channels/nixos-{{.NIX_CHANNEL_VERSION}}' nixos
-      # github:nix-community/nixos-wsl/release-25.11
+      # github:nix-community/nixos-wsl/release-{{.NIX_CHANNEL_VERSION}}
       - sudo nix-channel --add 'https://github.com/nix-community/NixOS-WSL/archive/refs/heads/release-{{.NIX_CHANNEL_VERSION}}.tar.gz' nixos-wsl
       # - nix flake update
       - sudo nix-channel --update
