@@ -12,18 +12,18 @@
     {
 
       # 1. Enable Bluetooth and set controller mode
-      hardware.bluetooth = {
-        enable = true;
-        powerOnBoot = true;
-        settings = {
-          General = {
-            Enable = "Source,Sink,Media,Socket";
-            Experimental = true;
-            AutoEnable = true;
-            ControllerMode = "bredr"; # Often helps stabilize DualSense connections
-          };
-        };
-      };
+      # hardware.bluetooth = {
+      #   enable = true;
+      #   powerOnBoot = true;
+      #   settings = {
+      #     General = {
+      #       Enable = "Source,Sink,Media,Socket";
+      #       Experimental = true;
+      #       AutoEnable = true;
+      #       ControllerMode = "bredr"; # Often helps stabilize DualSense connections
+      #     };
+      #   };
+      # };
 
       # 2. Enable Steam (includes steam-hardware rules)
       # programs.steam.enable = true;
